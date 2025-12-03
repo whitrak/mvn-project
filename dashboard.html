@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Perpustakaan</title>
+
+    <link rel="stylesheet" th:href="home.css">
+    <style>
+        body { font-family: Arial; margin:20px; }
+        table { width:100%; border-collapse: collapse; margin-bottom:30px; }
+        th, td { border:1px solid #ccc; padding:8px; }
+        th { background:#eee; }
+        h2 { margin-top:50px; }
+        .success-box {
+            background: #d4ffd4;
+            padding: 10px;
+            border: 1px solid #3fa33f;
+            color: #1d7a1d;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistem Perpustakaan Digital</h1>
+    <nav>
+        <a href="#dashboard">Dashboard</a> |
+        <a href="#buku">Data Buku</a> |
+        <a href="#komik">Data Komik</a> |
+        <a href="#novel">Data Novel</a> |
+        <a href="#borrower">Borrower</a> |
+        <a href="#librarian">Librarian</a> |
+        <a href="#peminjaman">Peminjaman</a>
+    </nav>
+</header>
+
+<section id="dashboard">
+    <h2>Dashboard</h2>
+    <p>Selamat datang di Sistem Perpustakaan Digital.</p>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- ====================== NOTIFIKASI ==================== -->
+<!-- ===================================================== -->
+
+<div th:if="${successMessage}" class="success-box">
+    <p th:text="${successMessage}"></p>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ===================== DATA BUKU ====================== -->
+<!-- ===================================================== -->
+
+<section id="buku">
+    <h2>Data Buku</h2>
+
+    <form th:action="@{/buku/add}" method="post">
+        <input type="text" name="judul" placeholder="Judul">
+        <input type="text" name="penerbit" placeholder="Penerbit">
+        <input type="text" name="pengarang" placeholder="Pengarang">
+        <input type="text" name="tipe" placeholder="Tipe">
+        <button type="submit">Tambah Buku</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Judul</th><th>Penerbit</th><th>Pengarang</th><th>Tipe</th>
+        </tr>
+
+        <tr th:each="b : ${bukuList}">
+            <td th:text="${b.judul}"></td>
+            <td th:text="${b.penerbit}"></td>
+            <td th:text="${b.pengarang}"></td>
+            <td th:text="${b.tipe}"></td>
+        </tr>
+    </table>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- ===================== DATA KOMIK ===================== -->
+<!-- ===================================================== -->
+
+<section id="komik">
+    <h2>Data Komik</h2>
+
+    <form th:action="@{/komik/add}" method="post">
+        <input type="text" name="judul" placeholder="Judul">
+        <input type="text" name="penerbit" placeholder="Penerbit">
+        <input type="text" name="pengarang" placeholder="Pengarang">
+        <input type="number" name="volume" placeholder="Volume">
+        <button type="submit">Tambah Komik</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Judul</th><th>Penerbit</th><th>Pengarang</th><th>Volume</th>
+        </tr>
+
+        <tr th:each="k : ${komikList}">
+            <td th:text="${k.judul}"></td>
+            <td th:text="${k.penerbit}"></td>
+            <td th:text="${k.pengarang}"></td>
+            <td th:text="${k.volume}"></td>
+        </tr>
+    </table>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- ===================== DATA NOVEL ===================== -->
+<!-- ===================================================== -->
+
+<section id="novel">
+    <h2>Data Novel</h2>
+
+    <form th:action="@{/novel/add}" method="post">
+        <input type="text" name="judul" placeholder="Judul">
+        <input type="text" name="penerbit" placeholder="Penerbit">
+        <input type="text" name="pengarang" placeholder="Pengarang">
+        <input type="number" name="halaman" placeholder="Halaman">
+        <button type="submit">Tambah Novel</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Judul</th><th>Penerbit</th><th>Pengarang</th><th>Halaman</th>
+        </tr>
+
+        <tr th:each="n : ${novelList}">
+            <td th:text="${n.judul}"></td>
+            <td th:text="${n.penerbit}"></td>
+            <td th:text="${n.pengarang}"></td>
+            <td th:text="${n.halaman}"></td>
+        </tr>
+    </table>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- ====================== BORROWER ======================= -->
+<!-- ===================================================== -->
+
+<section id="borrower">
+    <h2>Borrower</h2>
+
+    <form th:action="@{/borrower/add}" method="post">
+        <input type="text" name="username" placeholder="Username">
+        <input type="text" name="kodeMember" placeholder="Kode Member">
+        <input type="text" name="nomorAnggota" placeholder="Nomor Anggota">
+        <button type="submit">Tambah Borrower</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Username</th><th>Kode Member</th><th>No Anggota</th>
+        </tr>
+
+        <tr th:each="br : ${borrowerList}">
+            <td th:text="${br.username}"></td>
+            <td th:text="${br.kodeMember}"></td>
+            <td th:text="${br.nomorAnggota}"></td>
+        </tr>
+    </table>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- ===================== LIBRARIAN ====================== -->
+<!-- ===================================================== -->
+
+<section id="librarian">
+    <h2>Librarian</h2>
+
+    <form th:action="@{/librarian/add}" method="post">
+        <input type="text" name="username" placeholder="Username">
+        <input type="text" name="kodeMember" placeholder="Kode Member">
+        <input type="text" name="noHp" placeholder="No HP">
+        <button type="submit">Tambah Librarian</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Username</th><th>Kode Member</th><th>No HP</th>
+        </tr>
+
+        <tr th:each="lb : ${librarianList}">
+            <td th:text="${lb.username}"></td>
+            <td th:text="${lb.kodeMember}"></td>
+            <td th:text="${lb.noHp}"></td>
+        </tr>
+    </table>
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- ===================== PEMINJAMAN ===================== -->
+<!-- ===================================================== -->
+
+<section id="peminjaman">
+    <h2>Form Peminjaman</h2>
+
+    <form th:action="@{/peminjaman/simpan}" method="post">
+
+        <label>Borrower:</label><br>
+        <select name="borrower">
+            <option th:each="br : ${borrowerList}"
+                th:value="${br.id}"
+                th:text="${br.username}">
+            </option>
+        </select><br><br>
+
+        <label>Librarian:</label><br>
+        <select name="librarian">
+            <option th:each="lb : ${librarianList}"
+                th:value="${lb.id}"
+                th:text="${lb.username}">
+            </option>
+        </select><br><br>
+
+        <label>Buku:</label><br>
+        <select name="buku">
+            <option th:each="bk : ${bukuList}"
+                th:value="${bk.id}"
+                th:text="${bk.judul}">
+            </option>
+        </select><br><br>
+
+        <label>Jumlah:</label><br>
+        <input type="number" name="jumlah"><br><br>
+
+        <label>Tanggal Waktu:</label><br>
+        <input type="date" name="tanggal"><br><br>
+
+        <button type="submit">Simpan</button>
+    </form>
+</section>
+
+</body>
+</html>
